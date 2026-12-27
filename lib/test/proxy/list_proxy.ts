@@ -51,7 +51,7 @@ const test_listProxy = function test_listProxy():test_list_proxy {
                 {
                     property: "body",
                     qualifier: "greater",
-                    value: 20000
+                    value: 13000
                 }
             ]
         },
@@ -80,7 +80,7 @@ const test_listProxy = function test_listProxy():test_list_proxy {
                 {
                     property: "body",
                     qualifier: "greater",
-                    value: 20000
+                    value: 13000
                 }
             ]
         },

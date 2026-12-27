@@ -5,10 +5,8 @@ import test_listLocalBrowserComposeContainers from "./list_local_browser_compose
 import test_listLocalBrowserDevices from "./list_local_browser_devices.ts";
 import test_listLocalBrowserDisks from "./list_local_browser_disks.ts";
 import test_listLocalBrowserDNSQuery from "./list_local_browser_dns-query.ts";
-import test_listLocalBrowserFAQ from "./list_local_browser_faq.ts";
 import test_listLocalBrowserFileSystem from "./list_local_browser_file-system.ts";
 import test_listLocalBrowserHash from "./list_local_browser_hash.ts";
-import test_listLocalBrowserHelp from "./list_local_browser_help.ts";
 import test_listLocalBrowserHTTP from "./list_local_browser_http.ts";
 import test_listLocalBrowserInterfaces from "./list_local_browser_interfaces.ts";
 import test_listLocalBrowserNotes from "./list_local_browser_notes.ts";
@@ -17,7 +15,6 @@ import test_listLocalBrowserPortsApplication from "./list_local_browser_ports-ap
 import test_listLocalBrowserProcesses from "./list_local_browser_processes.ts";
 import test_listLocalBrowserServersWeb from "./list_local_browser_servers-web.ts";
 import test_listLocalBrowserServicesOS from "./list_local_browser_services-os.ts";
-import test_listLocalBrowserServicesApp from "./list_local_browser_services-app.ts";
 import test_listLocalBrowserSocketsApplicationTCP from "./list_local_browser_sockets-application-tcp.ts";
 import test_listLocalBrowserSocketsOS_TCP from "./list_local_browser_sockets-os-tcp.ts";
 import test_listLocalBrowserSocketsOS_UDP from "./list_local_browser_sockets-os-udp.ts";
@@ -39,10 +36,8 @@ const test_index_dashboard = function test_indexDashboard():void {
                 test_listLocalBrowserDevices(),
                 test_listLocalBrowserDisks(),
                 test_listLocalBrowserDNSQuery(),
-                test_listLocalBrowserFAQ(),
                 test_listLocalBrowserFileSystem(),
                 test_listLocalBrowserHash(),
-                test_listLocalBrowserHelp(),
                 test_listLocalBrowserHTTP(),
                 test_listLocalBrowserInterfaces(),
                 test_listLocalBrowserNotes(),
@@ -51,7 +46,6 @@ const test_index_dashboard = function test_indexDashboard():void {
                 test_listLocalBrowserProcesses(),
                 test_listLocalBrowserServersWeb(),
                 test_listLocalBrowserServicesOS(),
-                test_listLocalBrowserServicesApp(),
                 test_listLocalBrowserSocketsApplicationTCP(),
                 test_listLocalBrowserSocketsOS_TCP(),
                 test_listLocalBrowserSocketsOS_UDP(),

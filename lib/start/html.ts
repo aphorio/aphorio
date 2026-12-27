@@ -88,8 +88,9 @@ const html = function start_html(complete_tasks:(task:type_start_primary_tasks) 
                                 .replace(/"/g, "\\\"")}",`)
                                 .replace(/\(\s*\)/, "(core)");
                         if (vars.test.testing === true) {
-                            script = script.replace("\"services_test_browser\": null,", "\"services_test_browser\": dashboard.utility.test_browser,")
-                                .replace(/dashboard\.global\.loaded\s*=\s*true;/, "dashboard.global.loaded=true;if(dashboard.global.state.test_automation!==null){dashboard.utility.test_browser({data:dashboard.global.state.test_automation,service:\"services_test_browser\"});}");
+                            script = script.replace(/"?services_test_browser"?:\s*null,/, "\"services_test_browser\": dashboard.utility.test_browser,")
+                                .replace(/dashboard\.sections\["test-websocket"\]\.nodes\[`message_\${target}_frame`\]\.value\s*=\s*value;/, `dashboard.sections["test-websocket"].nodes[\`message_\${target}_frame\`].value = value.replace("{", "{\\n    ").replace(/,/g, ",\\n    ").replace(/,?\\s*\\}/, "\\n}").replace(/:/g, ": ");`)
+                                .replace(/dashboard\.global\.loaded\s*=\s*((true)|(!0));/, "dashboard.global.loaded=true;if(dashboard.global.state.test_automation!==null){dashboard.utility.test_browser({data:dashboard.global.state.test_automation,service:\"services_test_browser\"});}");
                         }
                         total_script = `${chart + xterm}const universal={bytes:${universal.bytes.toString()},bytes_long:${universal.bytes_long.toString()},bytes_numb:${universal.bytes_numb.toString()},capitalize:${universal.capitalize.toString()},commas:${universal.commas.toString()},dateTime:${universal.dateTime.toString()},time_elapsed:${universal.time_elapsed.toString()}};(${script}(${core.toString()}));`;
                         vars.environment.dashboard_page = vars.environment.dashboard_page

@@ -61,7 +61,7 @@ const dns = function services_dns(socket_data:socket_data, transmit:transmit_soc
                     if (err === null) {
                         output[data.names[index_names]][qualified[index_number]] = records;
                     } else {
-                        if (err.code === "ENODATA") {
+                        if (err.code === "ENODATA" || records === undefined) {
                             output[data.names[index_names]][qualified[index_number]] = [];
                         } else {
                             output[data.names[index_names]][qualified[index_number]] = [`error - ${err.code}`];
@@ -93,13 +93,17 @@ const dns = function services_dns(socket_data:socket_data, transmit:transmit_soc
                 "7": callback(7),
                 "8": callback(8),
                 "9": callback(9),
-                "10": callback(10),
+                // "10": callback(10),
                 // "11": callback(11)
             },
+            // list:type_dns_types[] = ["A", "AAAA", "CAA", "CNAME", "MX", "NAPTR", "NS", "PTR", "SOA", "SRV", "TLSA", "TXT"],
+            list:type_dns_types[] = ["A", "AAAA", "CAA", "CNAME", "MX", "NS", "PTR", "SOA", "SRV", "TXT"],
             hostname = function services_dns_hostname():void {
                 let count:number = 0;
                 do {
-                    node.dns.resolve(data.names[index_names], qualified[count], callbacks[String(count) as "1"]);
+                    if (list.includes(qualified[count]) === true) {
+                        node.dns.resolve(data.names[index_names], qualified[count], callbacks[String(count) as "1"]);
+                    }
                     count = count + 1;
                 } while (count < len_types);
             },
@@ -117,7 +121,7 @@ const dns = function services_dns(socket_data:socket_data, transmit:transmit_soc
         qualifiedPush("CAA");
         qualifiedPush("CNAME");
         qualifiedPush("MX");
-        qualifiedPush("NAPTR");
+        // qualifiedPush("NAPTR");
         qualifiedPush("NS");
         qualifiedPush("PTR");
         qualifiedPush("SOA");
@@ -130,7 +134,7 @@ const dns = function services_dns(socket_data:socket_data, transmit:transmit_soc
             qualified.push("CAA");
             qualified.push("CNAME");
             qualified.push("MX");
-            qualified.push("NAPTR");
+            // qualified.push("NAPTR");
             qualified.push("NS");
             qualified.push("PTR");
             qualified.push("SOA");

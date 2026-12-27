@@ -1,4 +1,4 @@
-// cspell: words bxsw, docusign, onetrust, smime, tlds
+// cspell: words bxsw, docusign, onetrust, smime, tlds, TLSA
 
 const test_listLocalBrowserDNSQuery = function test_listLocalBrowserDNSQuery():test_list_dom {
     const list:test_list_dom = [
@@ -285,17 +285,17 @@ const test_listLocalBrowserDNSQuery = function test_listLocalBrowserDNSQuery():t
                     value: `
         "MX"   : [`
                 },
-                {
-                    node: [
-                        ["id", "dns-query", null],
-                        ["tag", "textarea", 0]
-                    ],
-                    qualifier: "contains",
-                    target: ["value"],
-                    type: "property",
-                    value: `
-        "NAPTR": []`
-                },
+        //         {
+        //             node: [
+        //                 ["id", "dns-query", null],
+        //                 ["tag", "textarea", 0]
+        //             ],
+        //             qualifier: "contains",
+        //             target: ["value"],
+        //             type: "property",
+        //             value: `
+        // "NAPTR": [`
+        //         },
                 {
                     node: [
                         ["id", "dns-query", null],
@@ -340,6 +340,17 @@ const test_listLocalBrowserDNSQuery = function test_listLocalBrowserDNSQuery():t
                     value: `
         "SRV"  : []`
                 },
+        //         {
+        //             node: [
+        //                 ["id", "dns-query", null],
+        //                 ["tag", "textarea", 0]
+        //             ],
+        //             qualifier: "contains",
+        //             target: ["value"],
+        //             type: "property",
+        //             value: `
+        // "TLSA"  : [`
+        //         },
                 {
                     node: [
                         ["id", "dns-query", null],

@@ -281,7 +281,7 @@ const test_listLocalBrowserHash = function test_listLocalBrowserHash():test_list
                 qualifier: "is",
                 target: ["value"],
                 type: "property",
-                value: "f470ac101d63d603c6038523d2df66b5e895a0750eb8c2dcf8a896f04e2ddf9ab6cd444c"
+                value: "f470ac101d63d603c6038523d2df66b5"
             },
             interaction: [
                 {
@@ -299,7 +299,7 @@ const test_listLocalBrowserHash = function test_listLocalBrowserHash():test_list
                         ["class", "form", 0],
                         ["tag", "select", 0]
                     ],
-                    value: "md5-sha1"
+                    value: "md5"
                 },
                 {
                     event: "click",

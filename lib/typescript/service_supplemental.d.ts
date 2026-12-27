@@ -36,7 +36,7 @@ interface supplemental_docker_event {
 interface supplemental_dns_callback {
     "0": (err:node_error, records:type_dns_records) => void;
     "1": (err:node_error, records:type_dns_records) => void;
-    "10": (err:node_error, records:type_dns_records) => void;
+    // "10": (err:node_error, records:type_dns_records) => void;
     // "11": (err:node_error, records:type_dns_records) => void;
     "2": (err:node_error, records:type_dns_records) => void;
     "3": (err:node_error, records:type_dns_records) => void;

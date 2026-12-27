@@ -19,12 +19,13 @@ const test_listLocalBrowserStart = function test_listLocalBrowserStart():test_li
             unit: [
                 {
                     node: [
-                        ["tag", "h1", 0]
+                        ["tag", "h1", 0],
+                        ["tag", "strong", 0]
                     ],
                     qualifier: "begins",
                     target: ["textContent"],
                     type: "property",
-                    value: `${vars.environment.name.charAt(0).toUpperCase() + vars.environment.name.slice(1, vars.environment.name.length)} Dashboard`
+                    value: vars.environment.name.capitalize()
                 },
                 {
                     node: [

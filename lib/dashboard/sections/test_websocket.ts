@@ -131,11 +131,8 @@ const ui_test_websocket = function ui_test_websocket():void {
             const value:string = (valueItem === null || valueItem === undefined)
                 ? dashboard.sections["test-websocket"].nodes[`message_${target}_frame`].value
                 : valueItem;
-            dashboard.sections["test-websocket"].nodes[`message_${target}_frame`].value = value
-                .replace("{", "{\n    ")
-                .replace(/,/g, ",\n    ")
-                .replace(/,?\s*\}/, "\n}")
-                .replace(/:/g, ": ");
+            // this line is dynamically assembled in /lib/start/html.ts because bun parses '\n' character entity references into literals
+            dashboard.sections["test-websocket"].nodes[`message_${target}_frame`].value = value;
         },
         init: function dashboard_sections_websocketTest_init():void {
             const form:HTMLElement = dashboard.sections["test-websocket"].nodes.encrypt_true.getAncestor("form", "class"),
