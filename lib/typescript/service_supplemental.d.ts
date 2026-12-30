@@ -134,7 +134,8 @@ interface supplemental_socket_application_tcp {
     role: "client" | "server";
     server_id: string;
     server_name: string;
-    time: number;
+    time_create: number;
+    time_out: number;
     type_primary: string;
     type_secondary: string;
     userAgent: string;

@@ -130,6 +130,9 @@ const create_proxy = function transmit_createProxy(config:config_proxy_create):v
             role: "server",
             server: config.server_hash,
             socket: config.socket,
+            time_out: (config.config_http.websocket_key === "")
+                ? config.config_http.timeout
+                : 0,
             type_primary: (config.config_http.websocket_key === "")
                 ? "http"
                 : "ws",
@@ -146,6 +149,9 @@ const create_proxy = function transmit_createProxy(config:config_proxy_create):v
             role: "client",
             server: config.server_hash,
             socket: proxy,
+            time_out: (config.config_http.websocket_key === "")
+                ? config.config_http.timeout
+                : 0,
             type_primary: (config.config_http.websocket_key === "")
                 ? "http"
                 : "ws",

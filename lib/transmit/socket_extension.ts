@@ -52,7 +52,8 @@ const socket_extension = function transmit_socketExtension(config:config_socket_
                 role: config.role,
                 server_id: config.server,
                 server_name: vars.data.server[config.server].config.name,
-                time: now,
+                time_create: now,
+                time_out: config.time_out,
                 type_primary: config.type_primary,
                 type_secondary: config.type_secondary,
                 userAgent: config.userAgent

@@ -226,6 +226,7 @@ declare global {
         role: "client"|"server";
         server: string;
         socket: socket;
+        time_out: number;
         type_primary: "http" | "ws";
         type_secondary: string;
         userAgent: string;

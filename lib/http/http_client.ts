@@ -70,6 +70,7 @@ const http_client = function http_client(config:transmit_http_client):socket {
                 ? vars.test.servers[0].id
                 : vars.id.dashboard_server,
             socket: socket,
+            time_out: config.timeout,
             type_primary: "http",
             type_secondary: config.type,
             userAgent: `aphorio-${vars.environment.version}`

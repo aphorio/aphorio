@@ -127,6 +127,9 @@ const connection = function transmit_connection(this:core_server_instance, TLS_s
                                 role: "server",
                                 server: server_id,
                                 socket: socket,
+                                time_out: (websocket === true)
+                                    ? 0
+                                    : config_http.timeout,
                                 type_primary: (websocket === true)
                                     ? "ws"
                                     : "http",
@@ -137,7 +140,7 @@ const connection = function transmit_connection(this:core_server_instance, TLS_s
                             });
                         },
                         data_http =     function transmit_connection_extend_hash_dataHTTP():void {
-                            if (socket.timeout > 0) {
+                            if (config_http.timeout > 0) {
                                 socket.setTimeout(config_http.timeout);
                                 socket.on("timeout", function transmit_connection_extend_hash_dataHTTP_timeout():void {
                                     socket.destroy();
@@ -616,6 +619,9 @@ const connection = function transmit_connection(this:core_server_instance, TLS_s
                             role: "server",
                             server: server_id,
                             socket: socket,
+                            time_out: (websocket === true)
+                                ? 0
+                                : config_http.timeout,
                             type_primary: (websocket === true)
                                 ? "ws"
                                 : "http",

@@ -92,6 +92,7 @@ const create_socket = function transmit_createSocket(config:config_websocket_cre
                     role: "client",
                     server: config.server,
                     socket: client,
+                    time_out: 0,
                     type_primary: "ws",
                     type_secondary: config.type,
                     userAgent: `${vars.os.main.os.type}, ${vars.environment.name.capitalize()} Client Socket`
